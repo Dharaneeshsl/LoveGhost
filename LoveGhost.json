@@ -1,0 +1,122 @@
+{
+  "name": "LoveGhost",
+  "nodes": [
+    {
+      "parameters": {
+        "sendTo": "nithiyasreelatha1301@gmail.com",
+        "subject": "Hi Grandma! ❤️",
+        "message": "=<div style=\"font-family: Arial, sans-serif; line-height:1.6; color:#333;\">   <h2 style=\"color:#e91e63;\">❤️ Hello Grandma!</h2>   <p> {{ $json.content.parts[0].text }}</p>   <p style=\"margin-top:20px; font-style:italic; color:#555;\">     💌 Sent with love by your favorite grandson   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        -48
+      ],
+      "id": "108eb3db-7eba-4f92-a371-05262ec63beb",
+      "name": "Send a message",
+      "webhookId": "1bd5f9e3-c668-4aa6-84a2-f45806bad3ce",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "fINEGBseN368E5uA",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Write a short, heartwarming, and completely unique message for my grandma.\nMake it emotional, loving, and sweet, 3-5 sentences max. \nAvoid repeating previous messages.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -96,
+        -48
+      ],
+      "id": "2e50e542-bce4-475b-ada1-66cd2ae45cf9",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gIpcXU2LHgxOgfIs",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -384,
+        -48
+      ],
+      "id": "bb7fed48-d801-42e7-8517-35970d6ff51f",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "8c2d5497-535a-48b9-965b-fa200e39617d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fc40f9aa3ecdb7231bb65ff17a587563d16435fc01288f265e6553e3aae60357"
+  },
+  "id": "SduWlsYFJXswMWTAxoDPF",
+  "tags": []
+}

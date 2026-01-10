@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "sendTo": "nithiyasreelatha1301@gmail.com",
+        "sendTo": "your-email@example.com",
         "subject": "Hi Grandma! ❤️",
         "message": "=<div style=\"font-family: Arial, sans-serif; line-height:1.6; color:#333;\">   <h2 style=\"color:#e91e63;\">❤️ Hello Grandma!</h2>   <p> {{ $json.content.parts[0].text }}</p>   <p style=\"margin-top:20px; font-style:italic; color:#555;\">     💌 Sent with love by your favorite grandson   </p> </div>",
         "options": {}
@@ -14,15 +14,8 @@
         288,
         -48
       ],
-      "id": "108eb3db-7eba-4f92-a371-05262ec63beb",
-      "name": "Send a message",
-      "webhookId": "1bd5f9e3-c668-4aa6-84a2-f45806bad3ce",
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "fINEGBseN368E5uA",
-          "name": "Gmail account"
-        }
-      }
+      "id": "send-message-node",
+      "name": "Send a message"
     },
     {
       "parameters": {
@@ -48,14 +41,8 @@
         -96,
         -48
       ],
-      "id": "2e50e542-bce4-475b-ada1-66cd2ae45cf9",
-      "name": "Message a model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "gIpcXU2LHgxOgfIs",
-          "name": "Google Gemini(PaLM) Api account"
-        }
-      }
+      "id": "message-model-node",
+      "name": "Message a model"
     },
     {
       "parameters": {
@@ -73,7 +60,7 @@
         -384,
         -48
       ],
-      "id": "bb7fed48-d801-42e7-8517-35970d6ff51f",
+      "id": "schedule-trigger-node",
       "name": "Schedule Trigger"
     }
   ],
@@ -112,11 +99,11 @@
     "executionOrder": "v1",
     "availableInMCP": false
   },
-  "versionId": "8c2d5497-535a-48b9-965b-fa200e39617d",
+  "versionId": "safe-version-1",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "fc40f9aa3ecdb7231bb65ff17a587563d16435fc01288f265e6553e3aae60357"
+    "instanceId": "safe-instance-id"
   },
-  "id": "SduWlsYFJXswMWTAxoDPF",
+  "id": "safe-workflow-id",
   "tags": []
 }
